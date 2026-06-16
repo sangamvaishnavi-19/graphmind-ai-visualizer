@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphMind AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <p class="tag">Explainable Graph Intelligence</p>
+        <h1>GraphMind AI</h1>
+      </div>
+
+      <nav>
+        <button class="mode active" data-mode="coloring">Coloring</button>
+        <button class="mode" data-mode="bfs">BFS</button>
+        <button class="mode" data-mode="dfs">DFS</button>
+        <button class="mode" data-mode="path">Shortest Path</button>
+      </nav>
+    </header>
+
+    <main>
+      <aside class="panel">
+        <h2>Graph Input</h2>
+        <label for="edgeInput">Edges</label>
+        <textarea id="edgeInput">A-B
+A-C
+B-D
+C-E
+D-F
+E-F
+B-E</textarea>
+
+        <button id="generateBtn" class="primary">Generate Graph</button>
+        <button id="sampleBtn">Load Sample Graph</button>
+        <button id="clearBtn" class="danger">Clear Graph</button>
+
+        <h2>Traversal</h2>
+        <label for="startNode">Start Node</label>
+        <input id="startNode" value="A" />
+
+        <div class="row">
+          <button id="runBfsBtn">Run BFS</button>
+          <button id="runDfsBtn">Run DFS</button>
+        </div>
+
+        <h2>Shortest Path</h2>
+        <div class="row">
+          <div>
+            <label for="pathStart">From</label>
+            <input id="pathStart" value="A" />
+          </div>
+          <div>
+            <label for="pathEnd">To</label>
+            <input id="pathEnd" value="F" />
+          </div>
+        </div>
+        <button id="pathBtn">Find Path</button>
+      </aside>
+
+      <section class="stage">
+        <div class="stage-head">
+          <div>
+            <p class="tag">Live Canvas</p>
+            <h2>Algorithm Visualizer</h2>
+          </div>
+          <div class="legend">
+            <span><i class="active-dot"></i>Active</span>
+            <span><i class="visited-dot"></i>Visited</span>
+            <span><i class="path-line"></i>Path Edge</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <svg id="graphSvg">
+            <g id="edgesLayer"></g>
+            <g id="nodesLayer"></g>
+          </svg>
+          <div id="emptyState">
+            <strong>Build a graph to begin</strong>
+            <span>Enter edges and run an algorithm.</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Output Results</h2>
+
+        <div class="result">
+          <span>BFS Order</span>
+          <strong id="bfsOutput">-</strong>
+        </div>
+        <div class="result">
+          <span>DFS Order</span>
+          <strong id="dfsOutput">-</strong>
+        </div>
+        <div class="result">
+          <span>Chromatic Number</span>
+          <strong id="chromaticOutput">-</strong>
+        </div>
+        <div class="result">
+          <span>Execution Time</span>
+          <strong id="timeOutput">-</strong>
+        </div>
+
+        <h2>Color Mapping</h2>
+        <div id="colorMapping" class="mapping">-</div>
+
+        <h2>AI Insights</h2>
+        <div id="insights" class="insights">
+          <p>Generate a graph to receive intelligent explanations.</p>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
